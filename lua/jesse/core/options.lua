@@ -30,3 +30,12 @@ api.nvim_create_autocmd({ "BufReadPost", "TextChanged", "TextChangedI" }, {
 })
 
 vim.opt.conceallevel = 2
+
+
+-- Deletions go to black hole register (don't touch clipboard)
+vim.keymap.set({ 'n', 'v' }, 'd', '"_d', { desc = 'Delete without yanking' })
+vim.keymap.set('n', 'D', '"_D', { desc = 'Delete to EOL without yanking' })
+vim.keymap.set({ 'n', 'v' }, 'x', '"_x', { desc = 'Delete char without yanking' })
+
+-- Paste over selection without clobbering the clipboard
+vim.keymap.set('v', 'p', '"_dP', { desc = 'Paste without overwriting register' })
