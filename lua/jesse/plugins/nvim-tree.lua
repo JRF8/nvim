@@ -17,5 +17,5 @@ return {
         git_ignored = false,
       },
     })
-  end
+  end,
 }
