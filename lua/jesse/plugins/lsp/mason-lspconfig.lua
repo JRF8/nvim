@@ -1,5 +1,8 @@
 return {
   "williamboman/mason-lspconfig.nvim",
+  cond = function()
+    return vim.fn.executable("nix") == 0
+  end,
   dependencies = {
     "williamboman/mason.nvim",
     "neovim/nvim-lspconfig",
