@@ -84,6 +84,7 @@ return {
     vim.lsp.enable("ruff")
     vim.lsp.enable("clangd")
     vim.lsp.enable("lua_ls")
+    vim.lsp.enable("rust_analyzer")
 
     -- Create an autocmd that runs whenever an LSP attaches to a file
     vim.api.nvim_create_autocmd("LspAttach", {
